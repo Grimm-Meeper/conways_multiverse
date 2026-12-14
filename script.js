@@ -13,6 +13,7 @@ let speed = 6;
 let born = [3];
 let survive = [2, 3];
 let set = -1;
+let original = [];
 
 function setup() {
   createCanvas(windowWidth - 20, windowHeight - 20);
@@ -21,6 +22,7 @@ function setup() {
 
   grid = make2DArray(cols, rows);
   randomizeGrid();
+  original = grid;
 }
 
 function draw() {
@@ -85,6 +87,9 @@ function keyPressed() {
   if(key === "i"){
     imp();
   }
+  if(key === "o"){
+    grid = original;
+  }
   set = key;
 }
 
@@ -102,6 +107,7 @@ function randomizeGrid() {
   for (let i = 0; i < cols; i++) {
     for (let j = 0; j < rows; j++) {
       grid[i][j] = floor(random(2));
+    }
   }
 }
 
